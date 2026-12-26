@@ -38,7 +38,7 @@ Everything that touches SIDIA lives here and is server-only.
   - `fetchCreateFormContext()` must be called **before every** store/finalize — Laravel's CSRF token is stateful and cannot be reused from login. It also scrapes the pre-filled identity fields (`npsn`, `nama`, `kecamatan`), which the store controller 500s without.
 - **`submit.ts`** — the two writes: `storeEntry` (create draft) and `finalizeEntry` (send to penyuluh).
 - **`entries.ts`** — reads records back out of `ajax_index`, and the only place that query lives. `fetchEntries` (all), `fetchDrafts` (one date, still draft), `groupByDate`.
-- **`teachers.ts`** — live teacher list scraped from `<select name="pendidik_id">`. `KNOWN_TEACHERS` is a stale fallback only; never prefer it over a live fetch (a wrong `pendidik_id` files a report under the wrong teacher).
+- **`teachers.ts`** — live teacher list scraped from `<select name="pendidik_id">`. `KNOWN_TEACHERS` is a stale fallback only; never prefer it over a live fetch (a wrong `pendidik_id` files a report under the wrong teacher). Anyone labelled "Lainnya" is dropped here and from the cached list (`lib/teacher-filter.ts`), so they appear nowhere in the app except existing Riwayat entries.
 
 ### The two-step submit
 

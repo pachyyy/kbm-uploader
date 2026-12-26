@@ -1,5 +1,6 @@
 import * as cheerio from "cheerio";
 import type { Teacher } from "../types";
+import { isLainnya } from "../teacher-filter";
 import { SIDIA_URLS } from "./config";
 import { cookieHeader, mergeSetCookies, isLoginPage, USER_AGENT } from "./session";
 import type { getSession } from "./session";
@@ -61,8 +62,9 @@ export async function fetchTeachers(
   $('select[name="pendidik_id"] option').each((_, el) => {
     const value = $(el).attr("value");
     if (!value) return; // skips the "- Pilih -" placeholder option
-    const label = $(el).text().trim().replace(/\s*-\s*Pendidik$/i, "");
-    teachers.push({ id: value, name: label });
+    const label = $(el).text().trim();
+    if (isLainnya(label)) return;
+    teachers.push({ id: value, name: label.replace(/\s*-\s*Pendidik$/i, "") });
   });
 
   if (teachers.length === 0) {

@@ -1,5 +1,6 @@
 import type { ClassText, KelompokName, TeacherAssignment, Teacher } from "./types";
 import { KELOMPOK_LIST } from "./types";
+import { isLainnya } from "./teacher-filter";
 
 const KEYS = {
   teacherMapping: "kbm.teacherMapping.v1",
@@ -44,7 +45,8 @@ export function kelompokFor(
 // live SIDIA fetch resolves, and works if that fetch is briefly down) ---
 
 export function getCachedTeachers(): Teacher[] {
-  return readJson<Teacher[]>(KEYS.cachedTeachers) ?? [];
+  // Lists cached before Lainnya people were left out can still contain them.
+  return (readJson<Teacher[]>(KEYS.cachedTeachers) ?? []).filter((t) => !isLainnya(t.name));
 }
 
 export function saveCachedTeachers(teachers: Teacher[]) {

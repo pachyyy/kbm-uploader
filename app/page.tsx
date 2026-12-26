@@ -156,9 +156,13 @@ export default function Home() {
   const teacherCounts = useMemo(() => {
     const counts = {} as Record<KelompokName, number>;
     for (const k of KELOMPOK_LIST) counts[k] = 0;
-    for (const a of assignments) counts[a.kelompok]++;
+    // Only listed teachers count: a saved assignment for someone no longer shown
+    // would otherwise demand text for a class that has nobody in it.
+    for (const a of assignments) {
+      if (teachers?.some((t) => t.id === a.teacherId)) counts[a.kelompok]++;
+    }
     return counts;
-  }, [assignments]);
+  }, [assignments, teachers]);
 
   function updateClassText(kelompok: KelompokName, patch: Partial<ClassText>) {
     const next = { ...classText, [kelompok]: { ...classText[kelompok], ...patch } };
